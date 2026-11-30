@@ -20,4 +20,5 @@ stat:
 	python resources/src/make_stats.py
 
 test:
-	pytest --flake8 --isort
+	pytest --isort
+	flake8
