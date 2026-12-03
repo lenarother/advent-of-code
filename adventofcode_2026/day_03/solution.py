@@ -27,12 +27,11 @@ def get_square(p1, p2, rotated=True):
 
 def solve(data, rotated=False):
     forest = parse_grid_to_dict(data)
-    with_tree = [k for k, v in forest.items() if v == "#"]
     forest_trees = {k: "#" for k, v in forest.items() if v == "#"}
     squares = set()
 
-    for p1 in with_tree:
-        for p2 in with_tree:
+    for p1 in forest_trees:
+        for p2 in forest_trees:
             if result := get_square(p1, p2, rotated):
                 c, d = result
                 if c in forest_trees and d in forest_trees:
